@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import './App.css'
 import { parseNumbers } from './parse_csv';
+import { LineGraph } from "./createGraph";
 const VALID_CHARS = /^[\d\s.,;|+\-"]*$/;
 
 
 function App() {
 
   const [csvInput, setCsvInput] = useState("");
+  const [csvpParsed, setCsvParsed] = useState("");
   const [errorMessage, setErrorMessage] =  useState("");
 
   function processData(){
@@ -38,7 +40,7 @@ function App() {
         onChange={(event) => setCsvInput(event.target.value)}
       />
       <p>{errorMessage}</p>
-      
+      {<LineGraph values={csvpParsed} height={400} />}
       </section>
     </>
   )
