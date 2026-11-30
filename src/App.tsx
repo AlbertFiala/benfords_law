@@ -28,10 +28,12 @@ function App() {
 
     if (input === "") {
       setErrorMessage("Zadejte vstup");
+      setCalculatedData([]);
       return;
     }
     if (!VALID_CHARS.test(input)) {
       setErrorMessage("Zadejte pouze cisla");
+      setCalculatedData([]);
       return;
     }
 
