@@ -20,19 +20,27 @@ const BENFORD_DATA:  number[]  = [
 function App() {
 
   const [csvInput, setCsvInput] = useState("");
-  const [calculatedData, setcalculatedData] = useState<number[]>([]);
+  const [calculatedData, setCalculatedData] = useState<number[]>([]);
   const [errorMessage, setErrorMessage] =  useState("");
 
-  function processData(){
-    csvInput.trim()
-    if (csvInput == "") {
-      setErrorMessage("Zadejte vstup")
-    } else if (!VALID_CHARS.test(csvInput)) {
-      setErrorMessage("Zadejte pouze cisla")
-    } else {
-      setErrorMessage("")
-      var CsvParsed = parseNumbers(csvInput)
-      setcalculatedData(serializeData(CsvParsed))
+  function processData() {
+    const input = csvInput.trim();
+
+    if (input === "") {
+      setErrorMessage("Zadejte vstup");
+      return;
+    }
+    if (!VALID_CHARS.test(input)) {
+      setErrorMessage("Zadejte pouze cisla");
+      return;
+    }
+
+    try {
+      const parsed = parseNumbers(input);
+      setCalculatedData(serializeData(parsed));
+      setErrorMessage("");
+    } catch (e) {
+      setErrorMessage((e as Error).message);
     }
   }
   return (

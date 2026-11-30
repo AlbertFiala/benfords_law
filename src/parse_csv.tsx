@@ -1,8 +1,7 @@
 import Papa from "papaparse";
 
+//upraveno z https://typescript.tv/hands-on/parsing-csv-files-in-typescript-with-papa-parse/
 export function parseNumbers(csv: string, delimiter?: string): number[] {
-  if (typeof csv !== "string" || !csv.trim()) throw new Error("Prázdný vstup");
-
   const result = Papa.parse<unknown[]>(csv, {
     delimiter: delimiter ?? "", 
     skipEmptyLines: true,

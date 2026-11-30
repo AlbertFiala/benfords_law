@@ -3,8 +3,7 @@ import {
   Line,
   XAxis,
   YAxis,
-  CartesianGrid,
-  Tooltip,
+  Legend,
 } from "recharts";
 
 export function drawGraph(data: number[], benford: number[]) {
@@ -19,18 +18,19 @@ export function drawGraph(data: number[], benford: number[]) {
   for (let index = 0; index < 9; index++) {
     dataForGraph.push({
       number: index+1,
-      benford: benford[index],
-      data: data[index],
+      benford: benford[index] * 100,
+      data: data[index] * 100,
     });
   }
 
   return (
     <section>
       <LineChart width={500} height={300} data={dataForGraph}>
-        <XAxis dataKey="den" />
+        <XAxis dataKey="number" />
         <YAxis />
-        <Line dataKey="data" stroke="blue" />
-        <Line dataKey="benford" stroke="red" />
+        <Legend/>
+        <Line dataKey="data" name="Zadané data" stroke="blue" />
+        <Line dataKey="benford" name="Benfordův zákon" stroke="red" />
       </LineChart>
     </section>
   );
