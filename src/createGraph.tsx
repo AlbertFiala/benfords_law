@@ -5,36 +5,33 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  ResponsiveContainer,
 } from "recharts";
 
-interface LineGraphProps {
-  values: number[];
-  height?: number;
-}
-
-export function LineGraph({ values, height = 300 }: LineGraphProps) {
-  if (!Array.isArray(values) || values.length === 0) {
-    return <p>Žádná data k vykreslení</p>;
+export function drawGraph(data: number[], benford: number[]) {
+  interface GraphPoint {
+    number: number;
+    benford: number;
+    data: number;
   }
 
-  const data = values
-    .map((value, i) => ({ x: i + 1, value }))
-    .filter((d) => typeof d.value === "number" && Number.isFinite(d.value));
+  const dataForGraph: GraphPoint[] = []
 
-  if (data.length === 0) {
-    return <p>Pole neobsahuje žádná platná čísla</p>;
+  for (let index = 0; index < 9; index++) {
+    dataForGraph.push({
+      number: index+1,
+      benford: benford[index],
+      data: data[index],
+    });
   }
 
   return (
-    <ResponsiveContainer width="100%" height={height}>
-      <LineChart data={data}>
-        <CartesianGrid strokeDasharray="3 3" />
-        <XAxis dataKey="x" />
+    <section>
+      <LineChart width={500} height={300} data={dataForGraph}>
+        <XAxis dataKey="den" />
         <YAxis />
-        <Tooltip />
-        <Line type="monotone" dataKey="value" dot={false} />
+        <Line dataKey="data" stroke="blue" />
+        <Line dataKey="benford" stroke="red" />
       </LineChart>
-    </ResponsiveContainer>
+    </section>
   );
 }
